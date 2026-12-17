@@ -74,10 +74,7 @@ async function checkNode(node) {
       return {
         ...node,
         status: "online",
-        health:
-          data.status ||
-          data.health ||
-          "Healthy",
+        health: data.status || data.health || "Healthy",
         details: data,
         error: null,
         lastChecked: new Date().toISOString(),
@@ -99,7 +96,7 @@ async function checkNode(node) {
   }
 }
 
-export default function useNodeHealth() {
+export function useNodeHealth() {
   const [nodes, setNodes] = useState(initialNodes);
   const [lastUpdated, setLastUpdated] = useState(null);
   const [isRefreshing, setIsRefreshing] = useState(false);
