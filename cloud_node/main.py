@@ -1,13 +1,26 @@
 
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 from time import perf_counter
+
 from core.traffic_logic import analyze_traffic
 
 app = FastAPI(
     title="EdgePulse - Cloud Node",
     description="Centralized intelligent traffic processing",
     version="1.0"
+)
+
+# CORS Configuration
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "https://edge-pulse-ecru.vercel.app"
+    ],
+    allow_credentials=False,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 
@@ -29,7 +42,6 @@ def home():
 
 @app.post("/process")
 def process_traffic(data: TrafficData):
-
     start_time = perf_counter()
 
     result = analyze_traffic(data)
@@ -42,8 +54,6 @@ def process_traffic(data: TrafficData):
         "result": result,
         "processing_time_ms": round(processing_time, 4)
     }
-
-
 
 
 @app.get("/health")
