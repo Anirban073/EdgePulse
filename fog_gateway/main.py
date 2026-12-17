@@ -1,5 +1,6 @@
 
 from fastapi import FastAPI, HTTPException, Depends, Query
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 from typing import List
 from time import perf_counter
@@ -15,6 +16,17 @@ app = FastAPI(
     title="EdgePulse - Fog Gateway",
     description="Regional traffic monitoring and database integration",
     version="2.0"
+)
+
+# CORS Configuration
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "https://edge-pulse-ecru.vercel.app"
+    ],
+    allow_credentials=False,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 
@@ -70,7 +82,6 @@ def process_regional_traffic(
     emergency_count = 0
 
     for junction in data.junctions:
-
         result = analyze_traffic(junction)
 
         junction_results.append({
@@ -91,20 +102,15 @@ def process_regional_traffic(
 
     if emergency_count > 0:
         regional_status = "EMERGENCY DETECTED"
-
     elif total_queue >= 50 or total_vehicles >= 100:
         regional_status = "HIGH REGIONAL CONGESTION"
-
     elif total_queue >= 25 or total_vehicles >= 50:
         regional_status = "MODERATE REGIONAL CONGESTION"
-
     else:
         regional_status = "LOW REGIONAL TRAFFIC"
 
     processing_time = (perf_counter() - start_time) * 1000
     processing_time = round(processing_time, 4)
-
-    # Save regional simulation to PostgreSQL
 
     record = RegionalSimulation(
         region_id=data.region_id,
@@ -125,7 +131,6 @@ def process_regional_traffic(
 
     except Exception as error:
         db.rollback()
-
         raise HTTPException(
             status_code=500,
             detail=f"Database save failed: {str(error)}"
