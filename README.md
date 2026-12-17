@@ -1,4 +1,4 @@
-# EdgePulse
+﻿# EdgePulse
 ### An Edge Computing Based Intelligent Smart Traffic Management & Performance Benchmarking System
 
 ## Overview
@@ -61,30 +61,30 @@ The current prototype runs the three backend nodes locally. Distributed deployme
 
 ```text
 EdgePulse/
-├── benchmarks/
-│   ├── benchmark.py
-│   ├── comparative_analysis.py
-│   ├── comparative_visualization.py
-│   ├── load_test.py
-│   ├── stress_test.py
-│   ├── sustained_load_test.py
-│   ├── regional_benchmark.py
-│   ├── emergency_benchmark.py
-│   ├── network_failure_test.py
-│   ├── final_analysis.py
-│   └── final_benchmark_report.txt
-│
-├── cloud_node/
-├── edge_node/
-├── fog_gateway/
-├── core/
-├── simulator/
-├── dashboard/
-├── docs/
-│
-├── create_tables.py
-├── requirements.txt
-└── README.md
+â”œâ”€â”€ benchmarks/
+â”‚   â”œâ”€â”€ benchmark.py
+â”‚   â”œâ”€â”€ comparative_analysis.py
+â”‚   â”œâ”€â”€ comparative_visualization.py
+â”‚   â”œâ”€â”€ load_test.py
+â”‚   â”œâ”€â”€ stress_test.py
+â”‚   â”œâ”€â”€ sustained_load_test.py
+â”‚   â”œâ”€â”€ regional_benchmark.py
+â”‚   â”œâ”€â”€ emergency_benchmark.py
+â”‚   â”œâ”€â”€ network_failure_test.py
+â”‚   â”œâ”€â”€ final_analysis.py
+â”‚   â””â”€â”€ final_benchmark_report.txt
+â”‚
+â”œâ”€â”€ cloud_node/
+â”œâ”€â”€ edge_node/
+â”œâ”€â”€ fog_gateway/
+â”œâ”€â”€ core/
+â”œâ”€â”€ simulator/
+â”œâ”€â”€ dashboard/
+â”œâ”€â”€ docs/
+â”‚
+â”œâ”€â”€ create_tables.py
+â”œâ”€â”€ requirements.txt
+â””â”€â”€ README.md
 ```
 
 ## Installation
@@ -92,7 +92,7 @@ EdgePulse/
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/Anirban073/EdgePulse.git
 cd EdgePulse
 ```
 
@@ -274,4 +274,4 @@ To investigate how Edge, Fog, and Cloud computing can contribute to intelligent 
 
 ---
 
-**EdgePulse — Smarter Traffic Management Through Edge Computing.**
+**EdgePulse â€” Smarter Traffic Management Through Edge Computing.**
