@@ -1,52 +1,144 @@
 
-import { useState, useEffect, useCallback } from "react";
+import { useCallback, useEffect, useState } from "react";
 
-const API_NODES = [
-  { id: "edge", name: "EDGE NODE", endpoint: "/api/edge/health", port: 8001 },
-  { id: "fog", name: "FOG GATEWAY", endpoint: "/api/fog/health", port: 8002 },
-  { id: "cloud", name: "CLOUD NODE", endpoint: "/api/cloud/health", port: 8003 },
+const NODE_CONFIG = [
+  {
+    id: "edge",
+    name: "EDGE NODE",
+    description: "Local Intersection",
+    port: 8001,
+    url: import.meta.env.VITE_EDGE_API_URL,
+  },
+  {
+    id: "fog",
+    name: "FOG GATEWAY",
+    description: "Regional Processing",
+    port: 8002,
+    url: import.meta.env.VITE_FOG_API_URL,
+  },
+  {
+    id: "cloud",
+    name: "CLOUD NODE",
+    description: "Central Processing",
+    port: 8003,
+    url: import.meta.env.VITE_CLOUD_API_URL,
+  },
 ];
 
-export function useNodeHealth() {
-  const [nodes, setNodes] = useState(
-    API_NODES.map((node) => ({ ...node, status: "checking" }))
-  );
+const POLLING_INTERVAL = 15000;
+const REQUEST_TIMEOUT = 10000;
 
-  const [lastUpdated, setLastUpdated] = useState(null);
+const initialNodes = NODE_CONFIG.map((node) => ({
+  ...node,
+  status: "checking",
+  health: "Checking...",
+  lastChecked: null,
+  error: null,
+}));
 
-  const checkNodes = useCallback(async () => {
-    const results = await Promise.all(
-      API_NODES.map(async (node) => {
-        try {
-          const response = await fetch(node.endpoint, {
-            signal: AbortSignal.timeout(4000),
-          });
+async function checkNode(node) {
+  if (!node.url) {
+    return {
+      ...node,
+      status: "offline",
+      health: "URL not configured",
+      error: "Missing environment variable",
+      lastChecked: new Date().toISOString(),
+    };
+  }
 
-          if (!response.ok) throw new Error("Health check failed");
+  const baseUrl = node.url.replace(/\/+$/, "");
 
-          const data = await response.json();
-
-          return {
-            ...node,
-            status: data.status === "online" ? "online" : "offline",
-          };
-        } catch {
-          return { ...node, status: "offline" };
-        }
-      })
+  try {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(
+      () => controller.abort(),
+      REQUEST_TIMEOUT
     );
 
-    setNodes(results);
-    setLastUpdated(new Date());
+    try {
+      const response = await fetch(`${baseUrl}/health`, {
+        method: "GET",
+        headers: {
+          Accept: "application/json",
+        },
+        signal: controller.signal,
+      });
+
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+      }
+
+      const data = await response.json();
+
+      return {
+        ...node,
+        status: "online",
+        health:
+          data.status ||
+          data.health ||
+          "Healthy",
+        details: data,
+        error: null,
+        lastChecked: new Date().toISOString(),
+      };
+    } finally {
+      clearTimeout(timeoutId);
+    }
+  } catch (error) {
+    return {
+      ...node,
+      status: "offline",
+      health: "Unavailable",
+      error:
+        error.name === "AbortError"
+          ? "Request timed out"
+          : error.message || "Connection failed",
+      lastChecked: new Date().toISOString(),
+    };
+  }
+}
+
+export default function useNodeHealth() {
+  const [nodes, setNodes] = useState(initialNodes);
+  const [lastUpdated, setLastUpdated] = useState(null);
+  const [isRefreshing, setIsRefreshing] = useState(false);
+
+  const refreshNodes = useCallback(async () => {
+    setIsRefreshing(true);
+
+    try {
+      const results = await Promise.all(
+        NODE_CONFIG.map((node) => checkNode(node))
+      );
+
+      setNodes(results);
+      setLastUpdated(new Date());
+    } finally {
+      setIsRefreshing(false);
+    }
   }, []);
 
   useEffect(() => {
-    checkNodes();
+    refreshNodes();
 
-    const interval = setInterval(checkNodes, 5000);
+    const intervalId = setInterval(() => {
+      refreshNodes();
+    }, POLLING_INTERVAL);
 
-    return () => clearInterval(interval);
-  }, [checkNodes]);
+    return () => clearInterval(intervalId);
+  }, [refreshNodes]);
 
-  return { nodes, lastUpdated, refreshNodes: checkNodes };
+  const activeNodes = nodes.filter(
+    (node) => node.status === "online"
+  ).length;
+
+  return {
+    nodes,
+    lastUpdated,
+    isRefreshing,
+    activeNodes,
+    totalNodes: NODE_CONFIG.length,
+    refreshNodes,
+  };
 }
