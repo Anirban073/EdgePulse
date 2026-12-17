@@ -1,0 +1,4 @@
+node,total_requests,successful,failed,success_rate,correctness,average_latency_ms,median_latency_ms,p95_latency_ms,p99_latency_ms,throughput_req_sec,total_time_sec
+EDGE,100,100,0,100.0,100.0,15.615,15.447,28.858,31.13,63.77,1.568
+FOG,100,100,0,100.0,100.0,18.316,16.833,31.11,31.655,54.41,1.838
+CLOUD,100,100,0,100.0,100.0,20.143,18.432,31.035,32.777,49.49,2.021

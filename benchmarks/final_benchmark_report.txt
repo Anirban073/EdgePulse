@@ -1,0 +1,744 @@
+EDGEPULSE - FINAL BENCHMARK REPORT
+======================================================================
+Generated: 2026-12-17T13:22:22.070418
+
+PROJECT OVERVIEW
+----------------------------------------------------------------------
+EdgePulse is an edge computing based intelligent smart traffic management and performance benchmarking system.
+
+BENCHMARK SUMMARY
+----------------------------------------------------------------------
+Total benchmark scenarios: 66
+Benchmark categories: 8
+
+IMPORTANT: Different benchmark methodologies are reported separately. Their results should not be combined into one performance ranking.
+
+======================================================================
+BASIC BENCHMARK
+======================================================================
+
+Scenario: CLOUD
+Total requests: 100
+Successful requests: 100
+Failed requests: 0
+Success rate: 100.0%
+Average latency: 14.082 ms
+Median latency: 15.391 ms
+P95 latency: 26.299 ms
+P99 latency: 29.376 ms
+
+Scenario: EDGE
+Total requests: 100
+Successful requests: 100
+Failed requests: 0
+Success rate: 100.0%
+Average latency: 14.533 ms
+Median latency: 15.185 ms
+P95 latency: 28.629 ms
+P99 latency: 31.329 ms
+
+Scenario: FOG
+Total requests: 100
+Successful requests: 100
+Failed requests: 0
+Success rate: 100.0%
+Average latency: 15.994 ms
+Median latency: 15.496 ms
+P95 latency: 28.682 ms
+P99 latency: 31.176 ms
+
+======================================================================
+COMPARATIVE ANALYSIS
+======================================================================
+
+Scenario: node=EDGE
+Total requests: 100
+Successful requests: 100
+Failed requests: 0
+Success rate: 100.0%
+Average latency: 15.615 ms
+Median latency: 15.447 ms
+P95 latency: 28.858 ms
+P99 latency: 31.13 ms
+Throughput: 63.77 req/sec
+Correctness: 100.0 %
+
+Scenario: node=FOG
+Total requests: 100
+Successful requests: 100
+Failed requests: 0
+Success rate: 100.0%
+Average latency: 18.316 ms
+Median latency: 16.833 ms
+P95 latency: 31.11 ms
+P99 latency: 31.655 ms
+Throughput: 54.41 req/sec
+Correctness: 100.0 %
+
+Scenario: node=CLOUD
+Total requests: 100
+Successful requests: 100
+Failed requests: 0
+Success rate: 100.0%
+Average latency: 20.143 ms
+Median latency: 18.432 ms
+P95 latency: 31.035 ms
+P99 latency: 32.777 ms
+Throughput: 49.49 req/sec
+Correctness: 100.0 %
+
+======================================================================
+EMERGENCY BENCHMARK
+======================================================================
+
+Scenario: EMERGENCY_TRAFFIC
+Total requests: 100
+Successful requests: 100
+Failed requests: 0
+Success rate: 100.0%
+Average latency: 13.923 ms
+Median latency: 15.394 ms
+P95 latency: 25.233 ms
+P99 latency: 29.046 ms
+Correctness: 100.0 %
+
+Scenario: NORMAL_TRAFFIC
+Total requests: 100
+Successful requests: 100
+Failed requests: 0
+Success rate: 100.0%
+Average latency: 16.115 ms
+Median latency: 15.445 ms
+P95 latency: 30.307 ms
+P99 latency: 31.141 ms
+Correctness: 100.0 %
+
+======================================================================
+REGIONAL BENCHMARK
+======================================================================
+
+Scenario: ALL
+Total requests: 100
+Successful requests: 100
+Failed requests: 0
+Success rate: 100.0%
+Average latency: 15.627 ms
+Median latency: 15.704 ms
+P95 latency: 28.224 ms
+P99 latency: 31.334 ms
+
+======================================================================
+LOAD TEST
+======================================================================
+
+Scenario: node=EDGE | concurrent_users=10
+Total requests: 100
+Successful requests: 100
+Failed requests: 0
+Success rate: 100.0%
+Average latency: 10.576 ms
+Median latency: 10.069 ms
+P95 latency: 15.081 ms
+P99 latency: 17.48 ms
+Throughput: 811.67 req/sec
+Correctness: 100.0 %
+
+Scenario: node=EDGE | concurrent_users=25
+Total requests: 250
+Successful requests: 250
+Failed requests: 0
+Success rate: 100.0%
+Average latency: 17.701 ms
+Median latency: 17.511 ms
+P95 latency: 25.4 ms
+P99 latency: 30.537 ms
+Throughput: 1129.66 req/sec
+Correctness: 100.0 %
+
+Scenario: node=EDGE | concurrent_users=50
+Total requests: 500
+Successful requests: 500
+Failed requests: 0
+Success rate: 100.0%
+Average latency: 38.066 ms
+Median latency: 38.187 ms
+P95 latency: 63.883 ms
+P99 latency: 79.521 ms
+Throughput: 964.97 req/sec
+Correctness: 100.0 %
+
+Scenario: node=EDGE | concurrent_users=100
+Total requests: 1000
+Successful requests: 1000
+Failed requests: 0
+Success rate: 100.0%
+Average latency: 59.196 ms
+Median latency: 56.082 ms
+P95 latency: 106.042 ms
+P99 latency: 131.02 ms
+Throughput: 1031.81 req/sec
+Correctness: 100.0 %
+
+Scenario: node=FOG | concurrent_users=10
+Total requests: 100
+Successful requests: 100
+Failed requests: 0
+Success rate: 100.0%
+Average latency: 7.256 ms
+Median latency: 6.925 ms
+P95 latency: 10.038 ms
+P99 latency: 12.553 ms
+Throughput: 1192.36 req/sec
+Correctness: 100.0 %
+
+Scenario: node=FOG | concurrent_users=25
+Total requests: 250
+Successful requests: 250
+Failed requests: 0
+Success rate: 100.0%
+Average latency: 16.821 ms
+Median latency: 17.027 ms
+P95 latency: 24.252 ms
+P99 latency: 27.129 ms
+Throughput: 1214.19 req/sec
+Correctness: 100.0 %
+
+Scenario: node=FOG | concurrent_users=50
+Total requests: 500
+Successful requests: 500
+Failed requests: 0
+Success rate: 100.0%
+Average latency: 32.354 ms
+Median latency: 32.333 ms
+P95 latency: 51.235 ms
+P99 latency: 57.785 ms
+Throughput: 1158.35 req/sec
+Correctness: 100.0 %
+
+Scenario: node=FOG | concurrent_users=100
+Total requests: 1000
+Successful requests: 1000
+Failed requests: 0
+Success rate: 100.0%
+Average latency: 57.289 ms
+Median latency: 55.95 ms
+P95 latency: 101.078 ms
+P99 latency: 121.952 ms
+Throughput: 1109.7 req/sec
+Correctness: 100.0 %
+
+Scenario: node=CLOUD | concurrent_users=10
+Total requests: 100
+Successful requests: 100
+Failed requests: 0
+Success rate: 100.0%
+Average latency: 9.63 ms
+Median latency: 7.856 ms
+P95 latency: 21.893 ms
+P99 latency: 27.949 ms
+Throughput: 742.69 req/sec
+Correctness: 100.0 %
+
+Scenario: node=CLOUD | concurrent_users=25
+Total requests: 250
+Successful requests: 250
+Failed requests: 0
+Success rate: 100.0%
+Average latency: 17.404 ms
+Median latency: 16.975 ms
+P95 latency: 24.042 ms
+P99 latency: 26.841 ms
+Throughput: 1122.06 req/sec
+Correctness: 100.0 %
+
+Scenario: node=CLOUD | concurrent_users=50
+Total requests: 500
+Successful requests: 500
+Failed requests: 0
+Success rate: 100.0%
+Average latency: 32.387 ms
+Median latency: 33.112 ms
+P95 latency: 51.651 ms
+P99 latency: 59.352 ms
+Throughput: 1151.09 req/sec
+Correctness: 100.0 %
+
+Scenario: node=CLOUD | concurrent_users=100
+Total requests: 1000
+Successful requests: 1000
+Failed requests: 0
+Success rate: 100.0%
+Average latency: 57.031 ms
+Median latency: 55.291 ms
+P95 latency: 104.665 ms
+P99 latency: 123.957 ms
+Throughput: 1136.04 req/sec
+Correctness: 100.0 %
+
+======================================================================
+STRESS TEST
+======================================================================
+
+Scenario: node=EDGE | concurrent_users=10
+Total requests: 50
+Successful requests: 50
+Failed requests: 0
+Success rate: 100.0%
+Average latency: 14.45 ms
+Median latency: 9.632 ms
+P95 latency: 35.084 ms
+Throughput: 612.048 req/sec
+
+Scenario: node=EDGE | concurrent_users=25
+Total requests: 125
+Successful requests: 125
+Failed requests: 0
+Success rate: 100.0%
+Average latency: 18.672 ms
+Median latency: 18.158 ms
+P95 latency: 29.339 ms
+Throughput: 962.002 req/sec
+
+Scenario: node=EDGE | concurrent_users=50
+Total requests: 250
+Successful requests: 250
+Failed requests: 0
+Success rate: 100.0%
+Average latency: 25.552 ms
+Median latency: 25.273 ms
+P95 latency: 41.748 ms
+Throughput: 1200.57 req/sec
+
+Scenario: node=EDGE | concurrent_users=100
+Total requests: 500
+Successful requests: 500
+Failed requests: 0
+Success rate: 100.0%
+Average latency: 38.281 ms
+Median latency: 38.973 ms
+P95 latency: 63.654 ms
+Throughput: 1148.198 req/sec
+
+Scenario: node=EDGE | concurrent_users=150
+Total requests: 750
+Successful requests: 750
+Failed requests: 0
+Success rate: 100.0%
+Average latency: 47.794 ms
+Median latency: 46.682 ms
+P95 latency: 80.285 ms
+Throughput: 1108.547 req/sec
+
+Scenario: node=FOG | concurrent_users=10
+Total requests: 50
+Successful requests: 50
+Failed requests: 0
+Success rate: 100.0%
+Average latency: 12.49 ms
+Median latency: 7.268 ms
+P95 latency: 30.685 ms
+Throughput: 713.71 req/sec
+
+Scenario: node=FOG | concurrent_users=25
+Total requests: 125
+Successful requests: 125
+Failed requests: 0
+Success rate: 100.0%
+Average latency: 15.757 ms
+Median latency: 16.144 ms
+P95 latency: 23.127 ms
+Throughput: 1143.361 req/sec
+
+Scenario: node=FOG | concurrent_users=50
+Total requests: 250
+Successful requests: 250
+Failed requests: 0
+Success rate: 100.0%
+Average latency: 27.632 ms
+Median latency: 26.452 ms
+P95 latency: 46.454 ms
+Throughput: 1169.725 req/sec
+
+Scenario: node=FOG | concurrent_users=100
+Total requests: 500
+Successful requests: 500
+Failed requests: 0
+Success rate: 100.0%
+Average latency: 40.268 ms
+Median latency: 41.528 ms
+P95 latency: 67.022 ms
+Throughput: 1093.354 req/sec
+
+Scenario: node=FOG | concurrent_users=150
+Total requests: 750
+Successful requests: 750
+Failed requests: 0
+Success rate: 100.0%
+Average latency: 43.328 ms
+Median latency: 42.655 ms
+P95 latency: 75.846 ms
+Throughput: 1200.642 req/sec
+
+Scenario: node=CLOUD | concurrent_users=10
+Total requests: 50
+Successful requests: 50
+Failed requests: 0
+Success rate: 100.0%
+Average latency: 11.336 ms
+Median latency: 8.003 ms
+P95 latency: 27.785 ms
+Throughput: 789.595 req/sec
+
+Scenario: node=CLOUD | concurrent_users=25
+Total requests: 125
+Successful requests: 125
+Failed requests: 0
+Success rate: 100.0%
+Average latency: 14.933 ms
+Median latency: 14.768 ms
+P95 latency: 23.084 ms
+Throughput: 1129.277 req/sec
+
+Scenario: node=CLOUD | concurrent_users=50
+Total requests: 250
+Successful requests: 250
+Failed requests: 0
+Success rate: 100.0%
+Average latency: 28.581 ms
+Median latency: 28.197 ms
+P95 latency: 50.337 ms
+Throughput: 1055.618 req/sec
+
+Scenario: node=CLOUD | concurrent_users=100
+Total requests: 500
+Successful requests: 500
+Failed requests: 0
+Success rate: 100.0%
+Average latency: 42.049 ms
+Median latency: 37.879 ms
+P95 latency: 82.455 ms
+Throughput: 1093.875 req/sec
+
+Scenario: node=CLOUD | concurrent_users=150
+Total requests: 750
+Successful requests: 750
+Failed requests: 0
+Success rate: 100.0%
+Average latency: 47.258 ms
+Median latency: 47.406 ms
+P95 latency: 78.871 ms
+Throughput: 1151.403 req/sec
+
+======================================================================
+NETWORK LATENCY SIMULATION
+======================================================================
+
+Scenario: node=EDGE | simulated_delay_ms=0
+Total requests: 50
+Successful requests: 50
+Failed requests: 0
+Success rate: 100.0%
+Average latency: 14.987 ms
+Median latency: 15.482 ms
+
+Scenario: node=FOG | simulated_delay_ms=0
+Total requests: 50
+Successful requests: 50
+Failed requests: 0
+Success rate: 100.0%
+Average latency: 15.258 ms
+Median latency: 15.594 ms
+
+Scenario: node=CLOUD | simulated_delay_ms=0
+Total requests: 50
+Successful requests: 50
+Failed requests: 0
+Success rate: 100.0%
+Average latency: 14.7 ms
+Median latency: 15.831 ms
+
+Scenario: node=EDGE | simulated_delay_ms=10
+Total requests: 50
+Successful requests: 50
+Failed requests: 0
+Success rate: 100.0%
+Average latency: 24.316 ms
+Median latency: 27.953 ms
+
+Scenario: node=FOG | simulated_delay_ms=10
+Total requests: 50
+Successful requests: 50
+Failed requests: 0
+Success rate: 100.0%
+Average latency: 24.105 ms
+Median latency: 26.421 ms
+
+Scenario: node=CLOUD | simulated_delay_ms=10
+Total requests: 50
+Successful requests: 50
+Failed requests: 0
+Success rate: 100.0%
+Average latency: 24.859 ms
+Median latency: 26.904 ms
+
+Scenario: node=EDGE | simulated_delay_ms=25
+Total requests: 50
+Successful requests: 50
+Failed requests: 0
+Success rate: 100.0%
+Average latency: 41.697 ms
+Median latency: 45.263 ms
+
+Scenario: node=FOG | simulated_delay_ms=25
+Total requests: 50
+Successful requests: 50
+Failed requests: 0
+Success rate: 100.0%
+Average latency: 39.782 ms
+Median latency: 36.064 ms
+
+Scenario: node=CLOUD | simulated_delay_ms=25
+Total requests: 50
+Successful requests: 50
+Failed requests: 0
+Success rate: 100.0%
+Average latency: 42.792 ms
+Median latency: 45.287 ms
+
+Scenario: node=EDGE | simulated_delay_ms=50
+Total requests: 50
+Successful requests: 50
+Failed requests: 0
+Success rate: 100.0%
+Average latency: 67.079 ms
+Median latency: 60.639 ms
+
+Scenario: node=FOG | simulated_delay_ms=50
+Total requests: 50
+Successful requests: 50
+Failed requests: 0
+Success rate: 100.0%
+Average latency: 65.688 ms
+Median latency: 60.557 ms
+
+Scenario: node=CLOUD | simulated_delay_ms=50
+Total requests: 50
+Successful requests: 50
+Failed requests: 0
+Success rate: 100.0%
+Average latency: 68.15 ms
+Median latency: 65.242 ms
+
+Scenario: node=EDGE | simulated_delay_ms=100
+Total requests: 50
+Successful requests: 50
+Failed requests: 0
+Success rate: 100.0%
+Average latency: 114.636 ms
+Median latency: 110.136 ms
+
+Scenario: node=FOG | simulated_delay_ms=100
+Total requests: 50
+Successful requests: 50
+Failed requests: 0
+Success rate: 100.0%
+Average latency: 117.786 ms
+Median latency: 120.433 ms
+
+Scenario: node=CLOUD | simulated_delay_ms=100
+Total requests: 50
+Successful requests: 50
+Failed requests: 0
+Success rate: 100.0%
+Average latency: 115.618 ms
+Median latency: 110.636 ms
+
+======================================================================
+SUSTAINED LOAD TEST
+======================================================================
+
+Scenario: node=EDGE | concurrent_workers=10
+Total requests: 49615
+Successful requests: 49615
+Failed requests: 0
+Success rate: 100.0%
+Average latency: 6.045 ms
+Median latency: 5.836 ms
+P95 latency: 8.974 ms
+P99 latency: 10.998 ms
+Throughput: 1653.558 req/sec
+
+Scenario: node=EDGE | concurrent_workers=25
+Total requests: 48582
+Successful requests: 48582
+Failed requests: 0
+Success rate: 100.0%
+Average latency: 15.429 ms
+Median latency: 14.815 ms
+P95 latency: 24.281 ms
+P99 latency: 30.091 ms
+Throughput: 1618.819 req/sec
+
+Scenario: node=EDGE | concurrent_workers=50
+Total requests: 47700
+Successful requests: 47700
+Failed requests: 0
+Success rate: 100.0%
+Average latency: 31.372 ms
+Median latency: 30.08 ms
+P95 latency: 50.346 ms
+P99 latency: 61.487 ms
+Throughput: 1588.862 req/sec
+
+Scenario: node=EDGE | concurrent_workers=100
+Total requests: 43760
+Successful requests: 43760
+Failed requests: 0
+Success rate: 100.0%
+Average latency: 67.976 ms
+Median latency: 64.619 ms
+P95 latency: 114.007 ms
+P99 latency: 143.767 ms
+Throughput: 1456.616 req/sec
+
+Scenario: node=EDGE | concurrent_workers=150
+Total requests: 46160
+Successful requests: 46160
+Failed requests: 0
+Success rate: 100.0%
+Average latency: 95.637 ms
+Median latency: 92.252 ms
+P95 latency: 156.113 ms
+P99 latency: 190.79 ms
+Throughput: 1535.412 req/sec
+
+Scenario: node=FOG | concurrent_workers=10
+Total requests: 48292
+Successful requests: 48292
+Failed requests: 0
+Success rate: 100.0%
+Average latency: 6.211 ms
+Median latency: 5.976 ms
+P95 latency: 9.338 ms
+P99 latency: 11.558 ms
+Throughput: 1609.424 req/sec
+
+Scenario: node=FOG | concurrent_workers=25
+Total requests: 49379
+Successful requests: 49379
+Failed requests: 0
+Success rate: 100.0%
+Average latency: 15.18 ms
+Median latency: 14.612 ms
+P95 latency: 23.552 ms
+P99 latency: 28.924 ms
+Throughput: 1645.371 req/sec
+
+Scenario: node=FOG | concurrent_workers=50
+Total requests: 46731
+Successful requests: 46731
+Failed requests: 0
+Success rate: 100.0%
+Average latency: 32.025 ms
+Median latency: 30.665 ms
+P95 latency: 51.564 ms
+P99 latency: 63.463 ms
+Throughput: 1556.558 req/sec
+
+Scenario: node=FOG | concurrent_workers=100
+Total requests: 44205
+Successful requests: 44205
+Failed requests: 0
+Success rate: 100.0%
+Average latency: 67.33 ms
+Median latency: 64.114 ms
+P95 latency: 112.868 ms
+P99 latency: 141.734 ms
+Throughput: 1471.352 req/sec
+
+Scenario: node=FOG | concurrent_workers=150
+Total requests: 46715
+Successful requests: 46715
+Failed requests: 0
+Success rate: 100.0%
+Average latency: 94.452 ms
+Median latency: 91.286 ms
+P95 latency: 153.704 ms
+P99 latency: 185.718 ms
+Throughput: 1553.66 req/sec
+
+Scenario: node=CLOUD | concurrent_workers=10
+Total requests: 45355
+Successful requests: 45355
+Failed requests: 0
+Success rate: 100.0%
+Average latency: 6.613 ms
+Median latency: 6.326 ms
+P95 latency: 10.2 ms
+P99 latency: 12.632 ms
+Throughput: 1511.532 req/sec
+
+Scenario: node=CLOUD | concurrent_workers=25
+Total requests: 45734
+Successful requests: 45734
+Failed requests: 0
+Success rate: 100.0%
+Average latency: 16.393 ms
+Median latency: 15.682 ms
+P95 latency: 26.135 ms
+P99 latency: 32.724 ms
+Throughput: 1523.613 req/sec
+
+Scenario: node=CLOUD | concurrent_workers=50
+Total requests: 46860
+Successful requests: 46860
+Failed requests: 0
+Success rate: 100.0%
+Average latency: 31.956 ms
+Median latency: 30.719 ms
+P95 latency: 51.109 ms
+P99 latency: 62.552 ms
+Throughput: 1560.754 req/sec
+
+Scenario: node=CLOUD | concurrent_workers=100
+Total requests: 44523
+Successful requests: 44523
+Failed requests: 0
+Success rate: 100.0%
+Average latency: 66.798 ms
+Median latency: 63.466 ms
+P95 latency: 111.257 ms
+P99 latency: 140.884 ms
+Throughput: 1481.947 req/sec
+
+Scenario: node=CLOUD | concurrent_workers=150
+Total requests: 43691
+Successful requests: 43691
+Failed requests: 0
+Success rate: 100.0%
+Average latency: 100.783 ms
+Median latency: 97.094 ms
+P95 latency: 166.242 ms
+P99 latency: 201.843 ms
+Throughput: 1452.822 req/sec
+
+======================================================================
+METHODOLOGY AND LIMITATIONS
+======================================================================
+
+1. EDGE, FOG and CLOUD are benchmarked using the implemented API endpoints.
+
+2. The current local prototype runs its nodes on one laptop using localhost endpoints.
+
+3. Network latency simulation uses artificial client-side delay and does not represent actual geographically distributed network measurements.
+
+4. Load, stress and sustained-load results are limited to the implemented test duration and concurrency settings.
+
+5. Benchmark results depend on the hardware, software environment, request workload and execution conditions.
+
+6. Results from different benchmark categories should be interpreted independently.
+
+7. This report does not claim real-world traffic deployment or physical traffic signal control.
+
+======================================================================
+END OF REPORT

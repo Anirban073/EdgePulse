@@ -1,0 +1,67 @@
+benchmark,scenario,total_requests,successful_requests,failed_requests,success_rate_percent,average_latency_ms,median_latency_ms,p95_latency_ms,p99_latency_ms,throughput_req_per_sec,correctness_percent
+Basic Benchmark,CLOUD,100,100,0,100.0,14.082,15.391,26.299,29.376,,
+Basic Benchmark,EDGE,100,100,0,100.0,14.533,15.185,28.629,31.329,,
+Basic Benchmark,FOG,100,100,0,100.0,15.994,15.496,28.682,31.176,,
+Comparative Analysis,node=EDGE,100,100,0,100.0,15.615,15.447,28.858,31.13,63.77,100.0
+Comparative Analysis,node=FOG,100,100,0,100.0,18.316,16.833,31.11,31.655,54.41,100.0
+Comparative Analysis,node=CLOUD,100,100,0,100.0,20.143,18.432,31.035,32.777,49.49,100.0
+Emergency Benchmark,EMERGENCY_TRAFFIC,100,100,0,100.0,13.923,15.394,25.233,29.046,,100.0
+Emergency Benchmark,NORMAL_TRAFFIC,100,100,0,100.0,16.115,15.445,30.307,31.141,,100.0
+Regional Benchmark,ALL,100,100,0,100.0,15.627,15.704,28.224,31.334,,
+Load Test,node=EDGE | concurrent_users=10,100,100,0,100.0,10.576,10.069,15.081,17.48,811.67,100.0
+Load Test,node=EDGE | concurrent_users=25,250,250,0,100.0,17.701,17.511,25.4,30.537,1129.66,100.0
+Load Test,node=EDGE | concurrent_users=50,500,500,0,100.0,38.066,38.187,63.883,79.521,964.97,100.0
+Load Test,node=EDGE | concurrent_users=100,1000,1000,0,100.0,59.196,56.082,106.042,131.02,1031.81,100.0
+Load Test,node=FOG | concurrent_users=10,100,100,0,100.0,7.256,6.925,10.038,12.553,1192.36,100.0
+Load Test,node=FOG | concurrent_users=25,250,250,0,100.0,16.821,17.027,24.252,27.129,1214.19,100.0
+Load Test,node=FOG | concurrent_users=50,500,500,0,100.0,32.354,32.333,51.235,57.785,1158.35,100.0
+Load Test,node=FOG | concurrent_users=100,1000,1000,0,100.0,57.289,55.95,101.078,121.952,1109.7,100.0
+Load Test,node=CLOUD | concurrent_users=10,100,100,0,100.0,9.63,7.856,21.893,27.949,742.69,100.0
+Load Test,node=CLOUD | concurrent_users=25,250,250,0,100.0,17.404,16.975,24.042,26.841,1122.06,100.0
+Load Test,node=CLOUD | concurrent_users=50,500,500,0,100.0,32.387,33.112,51.651,59.352,1151.09,100.0
+Load Test,node=CLOUD | concurrent_users=100,1000,1000,0,100.0,57.031,55.291,104.665,123.957,1136.04,100.0
+Stress Test,node=EDGE | concurrent_users=10,50,50,0,100.0,14.45,9.632,35.084,,612.048,
+Stress Test,node=EDGE | concurrent_users=25,125,125,0,100.0,18.672,18.158,29.339,,962.002,
+Stress Test,node=EDGE | concurrent_users=50,250,250,0,100.0,25.552,25.273,41.748,,1200.57,
+Stress Test,node=EDGE | concurrent_users=100,500,500,0,100.0,38.281,38.973,63.654,,1148.198,
+Stress Test,node=EDGE | concurrent_users=150,750,750,0,100.0,47.794,46.682,80.285,,1108.547,
+Stress Test,node=FOG | concurrent_users=10,50,50,0,100.0,12.49,7.268,30.685,,713.71,
+Stress Test,node=FOG | concurrent_users=25,125,125,0,100.0,15.757,16.144,23.127,,1143.361,
+Stress Test,node=FOG | concurrent_users=50,250,250,0,100.0,27.632,26.452,46.454,,1169.725,
+Stress Test,node=FOG | concurrent_users=100,500,500,0,100.0,40.268,41.528,67.022,,1093.354,
+Stress Test,node=FOG | concurrent_users=150,750,750,0,100.0,43.328,42.655,75.846,,1200.642,
+Stress Test,node=CLOUD | concurrent_users=10,50,50,0,100.0,11.336,8.003,27.785,,789.595,
+Stress Test,node=CLOUD | concurrent_users=25,125,125,0,100.0,14.933,14.768,23.084,,1129.277,
+Stress Test,node=CLOUD | concurrent_users=50,250,250,0,100.0,28.581,28.197,50.337,,1055.618,
+Stress Test,node=CLOUD | concurrent_users=100,500,500,0,100.0,42.049,37.879,82.455,,1093.875,
+Stress Test,node=CLOUD | concurrent_users=150,750,750,0,100.0,47.258,47.406,78.871,,1151.403,
+Network Latency Simulation,node=EDGE | simulated_delay_ms=0,50,50,0,100.0,14.987,15.482,,,,
+Network Latency Simulation,node=FOG | simulated_delay_ms=0,50,50,0,100.0,15.258,15.594,,,,
+Network Latency Simulation,node=CLOUD | simulated_delay_ms=0,50,50,0,100.0,14.7,15.831,,,,
+Network Latency Simulation,node=EDGE | simulated_delay_ms=10,50,50,0,100.0,24.316,27.953,,,,
+Network Latency Simulation,node=FOG | simulated_delay_ms=10,50,50,0,100.0,24.105,26.421,,,,
+Network Latency Simulation,node=CLOUD | simulated_delay_ms=10,50,50,0,100.0,24.859,26.904,,,,
+Network Latency Simulation,node=EDGE | simulated_delay_ms=25,50,50,0,100.0,41.697,45.263,,,,
+Network Latency Simulation,node=FOG | simulated_delay_ms=25,50,50,0,100.0,39.782,36.064,,,,
+Network Latency Simulation,node=CLOUD | simulated_delay_ms=25,50,50,0,100.0,42.792,45.287,,,,
+Network Latency Simulation,node=EDGE | simulated_delay_ms=50,50,50,0,100.0,67.079,60.639,,,,
+Network Latency Simulation,node=FOG | simulated_delay_ms=50,50,50,0,100.0,65.688,60.557,,,,
+Network Latency Simulation,node=CLOUD | simulated_delay_ms=50,50,50,0,100.0,68.15,65.242,,,,
+Network Latency Simulation,node=EDGE | simulated_delay_ms=100,50,50,0,100.0,114.636,110.136,,,,
+Network Latency Simulation,node=FOG | simulated_delay_ms=100,50,50,0,100.0,117.786,120.433,,,,
+Network Latency Simulation,node=CLOUD | simulated_delay_ms=100,50,50,0,100.0,115.618,110.636,,,,
+Sustained Load Test,node=EDGE | concurrent_workers=10,49615,49615,0,100.0,6.045,5.836,8.974,10.998,1653.558,
+Sustained Load Test,node=EDGE | concurrent_workers=25,48582,48582,0,100.0,15.429,14.815,24.281,30.091,1618.819,
+Sustained Load Test,node=EDGE | concurrent_workers=50,47700,47700,0,100.0,31.372,30.08,50.346,61.487,1588.862,
+Sustained Load Test,node=EDGE | concurrent_workers=100,43760,43760,0,100.0,67.976,64.619,114.007,143.767,1456.616,
+Sustained Load Test,node=EDGE | concurrent_workers=150,46160,46160,0,100.0,95.637,92.252,156.113,190.79,1535.412,
+Sustained Load Test,node=FOG | concurrent_workers=10,48292,48292,0,100.0,6.211,5.976,9.338,11.558,1609.424,
+Sustained Load Test,node=FOG | concurrent_workers=25,49379,49379,0,100.0,15.18,14.612,23.552,28.924,1645.371,
+Sustained Load Test,node=FOG | concurrent_workers=50,46731,46731,0,100.0,32.025,30.665,51.564,63.463,1556.558,
+Sustained Load Test,node=FOG | concurrent_workers=100,44205,44205,0,100.0,67.33,64.114,112.868,141.734,1471.352,
+Sustained Load Test,node=FOG | concurrent_workers=150,46715,46715,0,100.0,94.452,91.286,153.704,185.718,1553.66,
+Sustained Load Test,node=CLOUD | concurrent_workers=10,45355,45355,0,100.0,6.613,6.326,10.2,12.632,1511.532,
+Sustained Load Test,node=CLOUD | concurrent_workers=25,45734,45734,0,100.0,16.393,15.682,26.135,32.724,1523.613,
+Sustained Load Test,node=CLOUD | concurrent_workers=50,46860,46860,0,100.0,31.956,30.719,51.109,62.552,1560.754,
+Sustained Load Test,node=CLOUD | concurrent_workers=100,44523,44523,0,100.0,66.798,63.466,111.257,140.884,1481.947,
+Sustained Load Test,node=CLOUD | concurrent_workers=150,43691,43691,0,100.0,100.783,97.094,166.242,201.843,1452.822,
