@@ -1,5 +1,6 @@
 
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 from time import perf_counter
 
@@ -10,6 +11,17 @@ app = FastAPI(
     title="EdgePulse - Edge Node",
     description="Local intelligent traffic processing",
     version="1.1"
+)
+
+# CORS Configuration
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "https://edge-pulse-ecru.vercel.app"
+    ],
+    allow_credentials=False,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 
